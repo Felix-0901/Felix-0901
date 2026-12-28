@@ -46,8 +46,8 @@ text {{font-family:system-ui,sans-serif;fill:#37353f}}
 }}
 </style>
 <rect width="960" height="271" fill="#f6f4ec" rx="19"/>
-<text x="32" y="57" font-size="33" font-weight="650">{total:,}<tspan font-size="19" font-weight="400"> contributions</tspan></text>
-<text x="330" y="57" font-size="33" font-weight="650">{active}<tspan font-size="19" font-weight="400"> active days</tspan></text>
+<text x="32" y="57" font-size="33" font-weight="650">{total:,}<tspan dx="10" font-size="19" font-weight="400">contributions</tspan></text>
+<text x="330" y="57" font-size="33" font-weight="650">{active}<tspan dx="10" font-size="19" font-weight="400">active days</tspan></text>
 <text x="32" y="88" class="note">{period}</text>
 <g transform="translate(813 13)" stroke="#4b444c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
 <path class="tail" d="M68 66 Q110 80 104 41 Q102 36 97 40 Q95 65 70 55" fill="#a8c4ba"/>
