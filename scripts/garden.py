@@ -1,25 +1,152 @@
-"""Draw the profile owner's GitHub contribution calendar. No third-party services."""
-import base64, datetime, json, os, subprocess
+"""Weekly profile graphics. Read only public project metadata and the contribution calendar."""
+import collections
+import datetime
+import html
+import itertools
+import json
+import math
+import os
+import subprocess
+from xml.etree import ElementTree
 
 
-def api(*args, payload=None):
-    cmd = ['gh', 'api', *args]
+def api(endpoint, payload=None, method=None):
+    cmd = ['gh', 'api', endpoint]
+    if method:
+        cmd += ['--method', method]
     if payload is not None:
         cmd += ['--input', '-']
     body = json.dumps(payload) if payload is not None else None
     return json.loads(subprocess.check_output(cmd, text=True, input=body))
 
 
-def calendar():
+def activity(login):
     query = '''query($login: String!) {
       user(login: $login) { contributionsCollection {
+        totalCommitContributions
+        totalPullRequestContributions
         contributionCalendar { weeks { contributionDays {
           date contributionCount contributionLevel weekday
         } } }
       } }
     }'''
-    res = api('graphql', payload={'query': query, 'variables': {'login': os.environ['GITHUB_REPOSITORY_OWNER']}})
-    return res['data']['user']['contributionsCollection']['contributionCalendar']['weeks']
+    res = api('graphql', {'query': query, 'variables': {'login': login}})
+    return res['data']['user']['contributionsCollection']
+
+
+def languages(login):
+    counts = collections.Counter()
+    projects = 0
+    for page in itertools.count(1):
+        repos = api(f'users/{login}/repos?type=owner&per_page=100&page={page}')
+        for repo in repos:
+            if repo['private'] or repo['fork'] or repo['name'].casefold() == login.casefold():
+                continue
+            if repo['owner']['login'].casefold() != login.casefold():
+                continue
+            counts.update(api('repos/' + repo['full_name'] + '/languages'))
+            projects += 1
+        if len(repos) < 100:
+            break
+    if not counts.total():
+        raise ValueError('No language data')
+    return counts, projects
+
+
+def card(title, subtitle, fill):
+    return [f'''<svg xmlns="http://www.w3.org/2000/svg" width="480" height="250" viewBox="0 0 480 250" role="img">
+<title>{title} · {subtitle}</title>
+<style>
+text{{font-family:system-ui,sans-serif;fill:#393640;font-size:18px}}
+.label{{font-family:monospace;font-size:15px;fill:#536760}}
+.heading{{font-family:Georgia,serif;font-size:30px;font-weight:600}}
+.value{{font-size:19px;font-weight:650;text-anchor:end;font-variant-numeric:tabular-nums}}
+</style>
+<rect width="480" height="250" rx="19" fill="{fill}"/>
+<text x="25" y="44" class="heading">{title}</text>
+<text x="26" y="71" class="label">{subtitle}</text>''']
+
+
+def stats_card(data):
+    days = [d for w in data['contributionCalendar']['weeks'] for d in w['contributionDays']]
+    longest = max((len(list(group)) for flag, group in itertools.groupby(days, key=lambda d: d['contributionCount'] > 0) if flag), default=0)
+    busiest = max(d['contributionCount'] for d in days)
+    svg = card('GitHub stats', 'Rolling year · ' + days[-1]['date'], '#e3eee6')
+    svg.append('<path stroke="#c4d7ca" d="M26 88H454"/>')
+    metrics = [
+        ('Commit contributions', f'{data["totalCommitContributions"]:,}', 'M-10 0H-5M5 0H10M5 0a5 5 0 1 0-10 0 5 5 0 1 0 10 0'),
+        ('Pull requests opened', f'{data["totalPullRequestContributions"]:,}', 'M-6-4v12M-6-4a2.5 2.5 0 1 1 .1 0M1-5H4Q7-5 7-2V4M4-8L1-5 4-2M7 4a2.5 2.5 0 1 0 .1 0'),
+        ('Longest streak', f'{longest} day' + ('s' if longest != 1 else ''), 'M-8-6H8V8H-8ZM-8-1H8M-4-9V-4M4-9V-4M-3 3L-1 5 3 1'),
+        ('Most contributions in a day', f'{busiest:,}', 'M-9 7v-6M-3 7V-4M3 7V-8M9 7V-2'),
+    ]
+    for i, (label, value, icon) in enumerate(metrics):
+        y = 119 + 35*i
+        svg.append(f'<path transform="translate(36 {y-6})" stroke="#417262" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" d="{icon}"/><text x="60" y="{y}">{label}</text><text x="454" y="{y}" class="value">{value}</text>')
+    return '\n'.join(svg + ['</svg>'])
+
+
+def language_card(counts, projects):
+    items = counts.most_common()
+    if len(items) > 6:
+        items = items[:5] + [('Other', sum(n for _, n in items[5:]))]
+    svg = card('Code by language', f'{projects} public projects · by bytes', '#f7eee1')
+    svg.append('<clipPath id="bar"><rect x="26" y="91" width="428" height="16" rx="8"/></clipPath>')
+    colors = ['#41776b', '#cf8660', '#7973a0', '#c9a043', '#6598b2', '#9b918a']
+    x = 26
+    for i, (name, size) in enumerate(items):
+        color = colors[i]
+        frac = size / counts.total()
+        pct = f'{100*frac:.1f}%' if frac >= 0.0005 else '&lt;0.1%'
+        a, b = 27 + (i % 2)*225, 146 + i//2*37
+        label = html.escape(name)
+        font = ' style="font-size:14px"' if len(name) > 11 else ''
+        svg.append(f'<rect x="{x:.2f}" y="91" width="{428*frac:.2f}" height="16" fill="{color}" clip-path="url(#bar)"/><circle cx="{a+6}" cy="{b-6}" r="6" fill="{color}"/><text x="{a+20}" y="{b}"{font}>{label}</text><text class="value" x="{a+201}" y="{b}">{pct}</text>')
+        x += 428*frac
+    return '\n'.join(svg + ['</svg>'])
+
+
+def snake(weeks, offset):
+    # Enter each busy week at one edge, exit at the opposite edge.
+    # Empty stretches undulate instead of covering every empty cell.
+    pos = [(-1, 3)]
+    busy = [any(d['contributionCount'] for d in w['contributionDays']) for w in weeks]
+    for col, has_food in enumerate(busy):
+        y = pos[-1][1]
+        pos.append((col, y))
+        if has_food or (col + 1 < len(busy) and busy[col+1]):
+            goal = 6 if y < 3 else 0
+        else:
+            goal = round(3 + 2*math.sin(col*.77))
+        while y != goal:
+            y += 1 if goal > y else -1
+            pos.append((col, y))
+    # Start on the edge in week zero if it has contributions.
+    if busy[0]:
+        pos = [(-1, 6), (0, 6), (0, 5), (0, 4)] + pos[1:]
+    pos.append((len(weeks), pos[-1][1]))
+    times = {p: i for i, p in enumerate(pos)}
+    tick = 105
+    steps = len(pos)+22
+    duration = steps*tick
+    def pct(i):
+        return f'{100*i/steps:.4f}%'
+    keyframes = []
+    for i, (x, y) in enumerate(pos):
+        keyframes.append(f'{pct(i)}{{transform:translate({offset+7+17*x:g}px,{117+y*17}px)}}')
+    style = (f'<style>@keyframes crawl{{{"".join(keyframes)}100%{{transform:translate({offset+7+17*len(weeks):g}px,{117+pos[-1][1]*17}px)}}}}'
+             f'@keyframes show{{0%,{pct(len(pos))},100%{{opacity:0}}{pct(1)},{pct(len(pos)-2)}{{opacity:1}}}}'
+             '@keyframes nibble{0%,10%{fill:#dce6de}14%,100%{fill:var(--level)}}'
+             '.segment{opacity:0}@media(prefers-reduced-motion:no-preference){'
+             f'.segment{{animation:crawl {duration}ms linear infinite, show {duration}ms linear infinite}}'
+             f'.food{{animation:nibble {duration}ms linear infinite}}' + '}</style>')
+    body = []
+    for i, color in reversed(list(enumerate(['#372e42','#58465d','#805973','#a96a75','#c57c6d','#d8916e','#e7a979','#edbd86']))):
+        size = 19 if i == 0 else 16 - .67*i
+        body.append(f'<g class="segment" style="animation-delay:{i*tick}ms"><rect x="{-size/2:g}" y="{-size/2:g}" width="{size:g}" height="{size:g}" rx="{size*.36:g}" fill="{color}" stroke="#fff6df" stroke-width="1"/>')
+        if i == 0:
+            body.append('<g fill="#fff9df"><circle cx="-4" cy="-1" r="2"/><circle cx="4" cy="-1" r="2"/></g><path d="M-2.5 4Q0 6 2.5 4" stroke="#fff9df" fill="none" stroke-width="1.5" stroke-linecap="round"/>')
+        body.append('</g>')
+    return style, ''.join(body), {p: tick*i for p, i in times.items()}
 
 
 def render(weeks):
@@ -62,26 +189,45 @@ text {{font-family:system-ui,sans-serif;fill:#37353f}}
     svg += [f'<ellipse cy="-8" rx="5" ry="8" transform="rotate({a})"/>' for a in range(0, 360, 60)]
     svg.append('<circle r="4" fill="#f0cb87"/></g></g>')
     offset = (960 - len(weeks) * 17 + 3) / 2
+    style, body, elapsed = snake(weeks, offset)
+    svg.append(style)
     for i, week in enumerate(weeks):
         for d in week['contributionDays']:
             x, y = offset + i * 17, 110 + int(d['weekday']) * 17
-            svg.append(f'<rect x="{x}" y="{y}" width="14" height="14" rx="4" fill="{palette[d["contributionLevel"]]}"/>')
+            color = palette[d["contributionLevel"]]
+            attr = ""
+            if d["contributionCount"]:
+                when = elapsed[i, d["weekday"]]
+                attr = f'class="food" style="--level:{color};animation-delay:{when}ms"'
+            svg.append(f'<rect x="{x}" y="{y}" width="14" height="14" rx="4" fill="{color}" {attr}/>')
+    svg.append(body)
     svg.append('<text x="31" y="253" class="note">GitHub activity</text><text x="730" y="253" class="note">Less</text>')
     for i, color in enumerate(palette.values()):
         svg.append(f'<rect x="{786+17*i}" y="241" width="14" height="14" rx="4" fill="{color}"/>')
     svg.append('<text x="883" y="253" class="note">More</text></svg>')
-    return '\n'.join(svg).encode()
+    return '\n'.join(svg)
+
+
+def publish(files):
+    # Keep the three cards on one consistent revision of the activity branch.
+    base = 'repos/' + os.environ['GITHUB_REPOSITORY'] + '/git/'
+    head = api(base + 'ref/heads/activity')['object']['sha']
+    previous = api(base + 'commits/' + head)['tree']['sha']
+    entries = []
+    for name, content in files.items():
+        ElementTree.fromstring(content)
+        entries.append({'path': name, 'type': 'blob', 'mode': '100644', 'content': content})
+    tree = api(base + 'trees', {'base_tree': previous, 'tree': entries})['sha']
+    if tree == previous:
+        return
+    commit = api(base + 'commits', {'message': 'Refresh stats, language mix and contribution snake',
+                                    'parents': [head], 'tree': tree})
+    api(base + 'refs/heads/activity', {'sha': commit['sha'], 'force': False}, method='PATCH')
 
 
 if __name__ == '__main__':
-    out = render(calendar())
-    base = 'repos/' + os.environ['GITHUB_REPOSITORY'] + '/contents'
-    files = api(base + '?ref=activity')
-    data = {'message': 'Refresh the public activity calendar', 'branch': 'activity',
-            'content': base64.b64encode(out).decode()}
-    for item in files:
-        if item['name'] == 'garden.svg':
-            data['sha'] = item['sha']
-            if base64.b64decode(api(base+'/garden.svg?ref=activity')['content']) == out:
-                raise SystemExit(0)
-    api(base + '/garden.svg', '-X', 'PUT', payload=data)
+    owner = os.environ['GITHUB_REPOSITORY_OWNER']
+    data = activity(owner)
+    publish({'stats.svg': stats_card(data),
+             'languages.svg': language_card(*languages(owner)),
+             'garden.svg': render(data['contributionCalendar']['weeks'])})
