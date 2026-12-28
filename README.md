@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/dark.webp">
-  <img width="100%" src="./assets/light.webp" alt="Min-Hsien Li (Felix) · Software and product design, AI developer tools and teaching in Taiwan">
+  <img width="100%" src="./assets/light.webp" alt="MIN-HSIEN LI (FELIX) · Software and product design, AI developer tools and teaching in Taiwan">
 </picture>
 
 <p align="center">
@@ -9,9 +9,16 @@
   <a href="https://felix-0901.github.io/ScoreSense/">Teaching notes</a>
 </p>
 
-**Hi, I’m Felix — Min-Hsien Li (李旻憲).** I study Management Information Systems at National Chung Hsing University in Taiwan and run 拾貝創意, the company behind BEIVANO.
+**Hi, I’m FELIX — MIN-HSIEN LI (李旻憲).** I study Management Information Systems at National Chung Hsing University in Taiwan and run 拾貝創意, the company behind BEIVANO.
 
 Smart Home began as my high school project. These days I work on everything from the sensors in a room to the app you use to turn off a plug. I’m especially interested in what can run on the device itself.
+
+## Tech stack
+
+<p align="center">
+  <img width="390" src="./assets/languages.svg" alt="TypeScript, Python, Dart, Flutter, FastAPI">
+  <img width="390" src="./assets/tools.svg" alt="Node.js, PostgreSQL, Docker, MQTT, GitHub Actions">
+</p>
 
 ## Three apps, three everyday tasks
 
@@ -52,4 +59,13 @@ I also work on visual identities and short films. The mint-haired character on t
 
 <br clear="right">
 
-<img src="https://raw.githubusercontent.com/Felix-0901/Felix-0901/activity/garden.svg" width="100%" alt="GitHub contributions and active days over the past year, updated weekly">
+## GitHub activity
+
+<p align="center">
+  <img width="392" src="https://raw.githubusercontent.com/Felix-0901/Felix-0901/activity/stats.svg" alt="Commit contributions, pull requests, longest streak and busiest day in the past year">
+  <img width="392" src="https://raw.githubusercontent.com/Felix-0901/Felix-0901/activity/languages.svg" alt="Languages by code size in public projects">
+</p>
+
+<img src="https://raw.githubusercontent.com/Felix-0901/Felix-0901/activity/garden.svg" width="100%" alt="Contribution snake on my GitHub activity calendar for the past year">
+
+<sub>Language shares reflect code bytes in my public projects, excluding forks and this profile. Updated weekly.</sub>

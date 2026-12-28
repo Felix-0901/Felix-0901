@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/dark.webp">
-  <img width="100%" src="./assets/light.webp" alt="李旻憲 Felix · 軟體與產品設計、AI 開發工具、程式教學">
+  <img width="100%" src="./assets/light.webp" alt="李旻憲 FELIX · 軟體與產品設計、AI 開發工具、程式教學">
 </picture>
 
 <p align="center">
@@ -9,9 +9,16 @@
   <a href="https://felix-0901.github.io/ScoreSense/">專題教室</a>
 </p>
 
-**嗨，我是李旻憲（Min-Hsien Li），也可以叫我 Felix。** 我就讀國立中興大學資訊管理學系，也是拾貝創意有限公司的負責人。BEIVANO 是我們的科技品牌。
+**嗨，我是李旻憲（MIN-HSIEN LI），也可以叫我 FELIX。** 我就讀國立中興大學資訊管理學系，也是拾貝創意有限公司的負責人。BEIVANO 是我們的科技品牌。
 
 高中做的智慧家庭專題，我一路做到現在。從房間裡的感測器，到手機上控制插座的按鈕，我都想親手做做看。最近也很關心哪些功能能直接在裝置上完成，讓使用者把資料留在自己手上。
+
+## 技術工具
+
+<p align="center">
+  <img width="390" src="./assets/languages.svg" alt="TypeScript, Python, Dart, Flutter, FastAPI">
+  <img width="390" src="./assets/tools.svg" alt="Node.js, PostgreSQL, Docker, MQTT, GitHub Actions">
+</p>
 
 ## 三個從日常生活出發的 App
 
@@ -52,4 +59,13 @@
 
 <br clear="right">
 
-<img src="https://raw.githubusercontent.com/Felix-0901/Felix-0901/activity/garden.svg" width="100%" alt="過去一年的 GitHub 貢獻與活躍天數，每週更新">
+## GitHub 活動
+
+<p align="center">
+  <img width="392" src="https://raw.githubusercontent.com/Felix-0901/Felix-0901/activity/stats.svg" alt="近一年的提交、Pull Request、最長連續活躍天數及單日最高貢獻數">
+  <img width="392" src="https://raw.githubusercontent.com/Felix-0901/Felix-0901/activity/languages.svg" alt="公開專案程式語言比例">
+</p>
+
+<img src="https://raw.githubusercontent.com/Felix-0901/Felix-0901/activity/garden.svg" width="100%" alt="沿著過去一年 GitHub 貢獻圖前進的貪食蛇">
+
+<sub>語言比例依個人公開專案的程式碼位元組計算，排除 fork 和個人首頁。統計每週更新。</sub>
