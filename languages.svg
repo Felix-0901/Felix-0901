@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="250" viewBox="0 0 480 250" role="img">
+<title>Code by language · 6 public projects · by bytes</title>
+<style>
+text{font-family:system-ui,sans-serif;fill:#393640;font-size:18px}
+.label{font-family:monospace;font-size:15px;fill:#536760}
+.heading{font-family:Georgia,serif;font-size:30px;font-weight:600}
+.value{font-size:19px;font-weight:650;text-anchor:end;font-variant-numeric:tabular-nums}
+</style>
+<rect width="480" height="250" rx="19" fill="#f7eee1"/>
+<text x="25" y="44" class="heading">Code by language</text>
+<text x="26" y="71" class="label">6 public projects · by bytes</text>
+<clipPath id="bar"><rect x="26" y="91" width="428" height="16" rx="8"/></clipPath>
+<rect x="26.00" y="91" width="168.81" height="16" fill="#41776b" clip-path="url(#bar)"/><circle cx="33" cy="140" r="6" fill="#41776b"/><text x="47" y="146">TypeScript</text><text class="value" x="228" y="146">39.4%</text>
+<rect x="194.81" y="91" width="151.45" height="16" fill="#cf8660" clip-path="url(#bar)"/><circle cx="258" cy="140" r="6" fill="#cf8660"/><text x="272" y="146">Dart</text><text class="value" x="453" y="146">35.4%</text>
+<rect x="346.26" y="91" width="52.62" height="16" fill="#7973a0" clip-path="url(#bar)"/><circle cx="33" cy="177" r="6" fill="#7973a0"/><text x="47" y="183">Python</text><text class="value" x="228" y="183">12.3%</text>
+<rect x="398.88" y="91" width="34.08" height="16" fill="#c9a043" clip-path="url(#bar)"/><circle cx="258" cy="177" r="6" fill="#c9a043"/><text x="272" y="183">C++</text><text class="value" x="453" y="183">8.0%</text>
+<rect x="432.95" y="91" width="9.52" height="16" fill="#6598b2" clip-path="url(#bar)"/><circle cx="33" cy="214" r="6" fill="#6598b2"/><text x="47" y="220">CMake</text><text class="value" x="228" y="220">2.2%</text>
+<rect x="442.47" y="91" width="11.53" height="16" fill="#9b918a" clip-path="url(#bar)"/><circle cx="258" cy="214" r="6" fill="#9b918a"/><text x="272" y="220">Other</text><text class="value" x="453" y="220">2.7%</text>
+</svg>
