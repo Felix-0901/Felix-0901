@@ -1,0 +1,26 @@
+name: Refresh contribution garden
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 22 * * 0'
+  push:
+    branches: [main]
+    paths: ['scripts/garden.py', '.github/workflows/garden.yml']
+permissions:
+  contents: write
+concurrency:
+  group: contribution-garden
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.repository == 'Felix-0901/Felix-0901' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Render GitHub's contribution calendar on the activity branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/scripts/garden.py?ref=$GITHUB_SHA" > garden.py
+          python3 garden.py
