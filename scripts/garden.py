@@ -153,7 +153,8 @@ def render(weeks):
     palette = dict(zip(['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE'],
                        ['#dce6de', '#b7d6c4', '#89b59f', '#548a7a', '#335e58']))
     days = [d for w in weeks for d in w['contributionDays']]
-    assert 350 <= len(days) <= 367 and 51 <= len(weeks) <= 54
+    if not days or len(weeks) > 54:
+        raise ValueError(f'Unexpected calendar: {len(days)} days, {len(weeks)} weeks')
     total = sum(int(d['contributionCount']) for d in days)
     active = sum(d['contributionCount'] > 0 for d in days)
     first, last = [datetime.date.fromisoformat(d['date']) for d in (days[0], days[-1])]
@@ -236,6 +237,14 @@ def dashboard(stats, langs, mobile=False):
 if __name__ == '__main__':
     owner = os.environ['GITHUB_REPOSITORY_OWNER']
     data = activity(owner)
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    start = today - datetime.timedelta(days=364)
+    weeks = data['contributionCalendar']['weeks']
+    for week in weeks:
+        week['contributionDays'] = [d for d in week['contributionDays']
+            if start <= datetime.date.fromisoformat(d['date']) <= today]
+    weeks[:] = [w for w in weeks if w['contributionDays']]
+    print('Calendar:', len(weeks), 'weeks,', sum(len(w['contributionDays']) for w in weeks), 'days')
     stats = stats_card(data)
     langs = language_card(*languages(owner))
     publish({'stats.svg': stats, 'languages.svg': langs,
