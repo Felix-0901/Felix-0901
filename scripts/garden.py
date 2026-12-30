@@ -225,9 +225,20 @@ def publish(files):
     api(base + 'refs/heads/activity', {'sha': commit['sha'], 'force': False}, method='PATCH')
 
 
+def dashboard(stats, langs, mobile=False):
+    # Match the full width of the calendar, even in wide README views.
+    w, h, x, y = (480, 516, 0, 266) if mobile else (976, 250, 496, 0)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+            f'<title>GitHub activity and language share</title>{stats}'
+            f'<g transform="translate({x} {y})">{langs}</g></svg>')
+
+
 if __name__ == '__main__':
     owner = os.environ['GITHUB_REPOSITORY_OWNER']
     data = activity(owner)
-    publish({'stats.svg': stats_card(data),
-             'languages.svg': language_card(*languages(owner)),
+    stats = stats_card(data)
+    langs = language_card(*languages(owner))
+    publish({'stats.svg': stats, 'languages.svg': langs,
+             'overview.svg': dashboard(stats, langs),
+             'overview-mobile.svg': dashboard(stats, langs, True),
              'garden.svg': render(data['contributionCalendar']['weeks'])})
