@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="976" height="250" viewBox="0 0 976 250"><title>GitHub activity and language share</title><svg xmlns="http://www.w3.org/2000/svg" width="480" height="250" viewBox="0 0 480 250" role="img">
+<title>GitHub stats · Rolling year · 2026-12-30</title>
+<style>
+text{font-family:system-ui,sans-serif;fill:#393640;font-size:18px}
+.label{font-family:monospace;font-size:15px;fill:#536760}
+.heading{font-family:Georgia,serif;font-size:30px;font-weight:600}
+.value{font-size:19px;font-weight:650;text-anchor:end;font-variant-numeric:tabular-nums}
+</style>
+<rect width="480" height="250" rx="19" fill="#e3eee6"/>
+<text x="25" y="44" class="heading">GitHub stats</text>
+<text x="26" y="71" class="label">Rolling year · 2026-12-30</text>
+<path stroke="#c4d7ca" d="M26 88H454"/>
+<path transform="translate(36 113)" stroke="#417262" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" d="M-10 0H-5M5 0H10M5 0a5 5 0 1 0-10 0 5 5 0 1 0 10 0"/><text x="60" y="119">Commit contributions</text><text x="454" y="119" class="value">1,219</text>
+<path transform="translate(36 148)" stroke="#417262" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" d="M-6-4v12M-6-4a2.5 2.5 0 1 1 .1 0M1-5H4Q7-5 7-2V4M4-8L1-5 4-2M7 4a2.5 2.5 0 1 0 .1 0"/><text x="60" y="154">Pull requests opened</text><text x="454" y="154" class="value">33</text>
+<path transform="translate(36 183)" stroke="#417262" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" d="M-8-6H8V8H-8ZM-8-1H8M-4-9V-4M4-9V-4M-3 3L-1 5 3 1"/><text x="60" y="189">Longest streak</text><text x="454" y="189" class="value">8 days</text>
+<path transform="translate(36 218)" stroke="#417262" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" d="M-9 7v-6M-3 7V-4M3 7V-8M9 7V-2"/><text x="60" y="224">Most contributions in a day</text><text x="454" y="224" class="value">158</text>
+</svg><g transform="translate(496 0)"><svg xmlns="http://www.w3.org/2000/svg" width="480" height="250" viewBox="0 0 480 250" role="img">
+<title>Code by language · 6 public projects · by bytes</title>
+<style>
+text{font-family:system-ui,sans-serif;fill:#393640;font-size:18px}
+.label{font-family:monospace;font-size:15px;fill:#536760}
+.heading{font-family:Georgia,serif;font-size:30px;font-weight:600}
+.value{font-size:19px;font-weight:650;text-anchor:end;font-variant-numeric:tabular-nums}
+</style>
+<rect width="480" height="250" rx="19" fill="#f7eee1"/>
+<text x="25" y="44" class="heading">Code by language</text>
+<text x="26" y="71" class="label">6 public projects · by bytes</text>
+<clipPath id="bar"><rect x="26" y="91" width="428" height="16" rx="8"/></clipPath>
+<rect x="26.00" y="91" width="168.81" height="16" fill="#41776b" clip-path="url(#bar)"/><circle cx="33" cy="140" r="6" fill="#41776b"/><text x="47" y="146">TypeScript</text><text class="value" x="228" y="146">39.4%</text>
+<rect x="194.81" y="91" width="151.45" height="16" fill="#cf8660" clip-path="url(#bar)"/><circle cx="258" cy="140" r="6" fill="#cf8660"/><text x="272" y="146">Dart</text><text class="value" x="453" y="146">35.4%</text>
+<rect x="346.26" y="91" width="52.62" height="16" fill="#7973a0" clip-path="url(#bar)"/><circle cx="33" cy="177" r="6" fill="#7973a0"/><text x="47" y="183">Python</text><text class="value" x="228" y="183">12.3%</text>
+<rect x="398.88" y="91" width="34.08" height="16" fill="#c9a043" clip-path="url(#bar)"/><circle cx="258" cy="177" r="6" fill="#c9a043"/><text x="272" y="183">C++</text><text class="value" x="453" y="183">8.0%</text>
+<rect x="432.95" y="91" width="9.52" height="16" fill="#6598b2" clip-path="url(#bar)"/><circle cx="33" cy="214" r="6" fill="#6598b2"/><text x="47" y="220">CMake</text><text class="value" x="228" y="220">2.2%</text>
+<rect x="442.47" y="91" width="11.53" height="16" fill="#9b918a" clip-path="url(#bar)"/><circle cx="258" cy="214" r="6" fill="#9b918a"/><text x="272" y="220">Other</text><text class="value" x="453" y="220">2.7%</text>
+</svg></g></svg>
