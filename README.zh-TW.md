@@ -6,12 +6,22 @@
 <p align="center">
   <a href="https://github.com/Felix-0901">English</a>　·　
   <a href="https://github.com/Felix-0901?tab=repositories">所有專案</a>　·　
-  <a href="https://felix-0901.github.io/ScoreSense/">專題教室</a>
+  <a href="https://felix-0901.github.io/AI_Config/llm/#task=writing">LLM 選用與評分</a>
 </p>
 
-**嗨，我是李旻憲（MIN-HSIEN LI），也可以叫我 FELIX。** 我就讀國立中興大學資訊管理學系，也是拾貝創意有限公司的負責人。BEIVANO 是我們的科技品牌。
+**我是李旻憲（MIN-HSIEN LI），也可以叫我 FELIX。** 我經營拾貝創意有限公司，旗下科技品牌為 **BEIVANO**，目前也就讀國立中興大學資訊管理學系。
 
-高中做的智慧家庭專題，我一路做到現在。從房間裡的感測器，到手機上控制插座的按鈕，我都想親手做做看。最近也很關心哪些功能能直接在裝置上完成，讓使用者把資料留在自己手上。
+我做 AI 開發工具，也從感測器一路寫到手機 App。高中時，我把智慧家庭當成專題。現在，使用者只要問一句「廚房這週有多熱？」，Homi 就能把 ESP32 收集的資料畫成圖表。
+
+## 我做的 AI 開發工具
+
+**[Felix AI Config](https://felix-0901.github.io/AI_Config/llm/#task=writing)**　<code>模型評估</code>
+
+寫文章和除錯，該選同一個模型嗎？我把模型的強項、限制與評分按任務整理，讓使用者從手上的工作出發，比較推薦模型和備選方案。
+
+**[Agent Studio](https://github.com/Felix-0901/AgentStudio)**　<code>TypeScript</code> <code>macOS</code>
+
+同時跑好幾個 AI Agent，哪一個正在等我回覆？我做了一個 Orca 側邊欄外掛，把需要我處理的 Agent 排到前面，還能沿著時間線回看剛才發生了什麼。
 
 ## 技術工具
 
@@ -28,19 +38,11 @@
   <a href="https://github.com/Felix-0901/Literary_Life"><img width="32%" src="./assets/write.webp" alt="拾字日常 · Flutter 與 FastAPI"></a>
 </p>
 
-- **[Smart Home](https://github.com/Felix-0901/Smart_Home)**　跟 Homi 說「我想看廚房這週的溫度」，它就會把 ESP32 收集的讀數畫成圖表。
+- **[Smart Home](https://github.com/Felix-0901/Smart_Home)**　在 iOS、Android 和網頁上查看歷史資料，並遠端控制智慧插座。
 - **[LearningGO](https://github.com/Felix-0901/Learning_Go)**　把口述內容轉成筆記、讓白板照片更清楚，錄音和照片都留在裝置上。
 - **[拾字日常](https://github.com/Felix-0901/Literary_Life)**　先記下腦中閃過的一句話，慢慢寫成一篇作品，再分享給朋友讀。
 
-## 開發工具與實驗
-
-**[Agent Studio](https://github.com/Felix-0901/AgentStudio)**　<code>TypeScript</code> <code>macOS</code>
-
-同時跑好幾個 AI Agent，哪一個正在等我回覆？我做了一個 Orca 側邊欄外掛，把需要我處理的 Agent 排到前面，還能沿著時間線回看剛才發生了什麼。
-
-**[ScoreSense](https://github.com/Felix-0901/ScoreSense)**　<code>Python</code> <code>MusicXML</code>
-
-這個原型可以幫 MusicXML 樂譜標上唱名。我也把開發過程整理成[繁體中文專題教室](https://felix-0901.github.io/ScoreSense/)，讓學生能一步一步動手做。
+## 步態模擬實驗
 
 **[Foot Arch 智慧足弓墊](https://github.com/Felix-0901/Foot_Arch)**　<code>Dart</code> <code>Flutter</code>
 
@@ -50,7 +52,7 @@
 
 <img align="right" width="104" src="./assets/character.webp" alt="我的原創角色，正拿著觸控筆在平板上畫圖">
 
-我教程式設計，也陪學生組隊做 AI 專題。帶學生做樂譜辨識時，可以先試試看，能不能讓程式把一個音的唱名標在正確的位置？
+我教程式設計，也帶學生參加 AI 專題競賽。從挑選題目、做出原型到上台展示，我希望學生能親自說清楚，作品解決了誰的問題，又是怎麼驗證的。
 
 寫程式以外，我也做品牌識別、拍短片。這個頁面上薄荷灰頭髮的女孩是我的原創角色。
 
@@ -61,10 +63,10 @@
 
 ## GitHub 活動
 
-<p align="center">
-  <img width="392" src="https://raw.githubusercontent.com/Felix-0901/Felix-0901/activity/stats.svg" alt="近一年的提交、Pull Request、最長連續活躍天數及單日最高貢獻數">
-  <img width="392" src="https://raw.githubusercontent.com/Felix-0901/Felix-0901/activity/languages.svg" alt="公開專案程式語言比例">
-</p>
+<picture>
+  <source media="(max-width: 720px)" srcset="https://raw.githubusercontent.com/Felix-0901/Felix-0901/activity/overview-mobile.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/Felix-0901/Felix-0901/activity/overview.svg" alt="GitHub 統計與公開專案語言比例">
+</picture>
 
 <img src="https://raw.githubusercontent.com/Felix-0901/Felix-0901/activity/garden.svg" width="100%" alt="沿著過去一年 GitHub 貢獻圖前進的貪食蛇">
 
